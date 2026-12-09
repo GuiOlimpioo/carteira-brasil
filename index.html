@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carteira Brasil | Carteira PJ</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+<b>Carteira Brasil</b>
+<span>Empresas</span>
+<small id="fonte">Dados fictícios</small>
+</header>
+<main class="wrap">
+<div class="intro">
+<div>
+<h1>Oportunidades da carteira PJ</h1>
+</div>
+</div>
+<div class="ctrl">
+<label class="citysearch">Ir direto a uma cidade<input id="buscaCidade" type="search" placeholder="Ex.: Osasco" list="sugestoes" autocomplete="off">
+<datalist id="sugestoes">
+</datalist>
+</label>
+<label>Estado<select id="uf">
+<option value="">Brasil inteiro</option>
+</select>
+</label>
+<label>Município<select id="city">
+<option value="">Todos</option>
+</select>
+</label>
+<label>Produto<select id="prod">
+<option value="">Todos</option>
+<option>Crédito</option>
+<option>Investimentos</option>
+</select>
+</label>
+<details class="extra">
+<summary>Mais filtros</summary>
+<div class="extras">
+<label>Relacionamento<select id="rel">
+<option value="">Todos</option>
+<option>Cliente</option>
+<option>Lead</option>
+</select>
+</label>
+<label>Contato recente<select id="eng">
+<option value="">Todos</option>
+<option value="1">Nos últimos 30 dias</option>
+<option value="0">Há mais de 30 dias ou sem registro</option>
+</select>
+</label>
+<label>Horário<select id="time">
+<option>09h</option>
+<option>12h</option>
+<option selected>16h</option>
+</select>
+</label>
+<button id="play">Ver evolução do dia</button>
+</div>
+</details>
+<button id="reset" hidden>Limpar filtros</button>
+</div>
+<div class="kpis" id="kpis">
+</div>
+<div class="grid">
+<section class="map">
+<div class="maphead">
+<div>
+<h2>Mapa da carteira</h2>
+<small>Crédito solicitado + investimentos declarados fora do banco</small>
+</div>
+<button id="back">Voltar ao Brasil</button>
+</div>
+<div class="bread" id="crumb">
+</div>
+<div class="mapbox">
+<svg id="map" role="group" aria-label="Mapa interativo do Brasil">
+</svg>
+<div class="nav">
+<button id="minus" aria-label="Diminuir zoom">−</button>
+<button id="plus" aria-label="Aumentar zoom">+</button>
+<button id="fit">Enquadrar</button>
+</div>
+</div>
+<div class="legend" id="legend">
+</div>
+<small class="hint" id="hint">
+</small>
+</section>
+<aside class="panel">
+<h2>Contatos da carteira</h2>
+<p id="summary">
+</p>
+<label class="findco">Buscar empresa nesta lista<input id="buscaEmpresa" type="search" placeholder="Nome da empresa" autocomplete="off">
+</label>
+<div id="list">
+</div>
+<button class="action" id="more">Ver mais contatos</button>
+</aside>
+</div>
+<details class="foot">
+<summary>Sobre a carteira</summary>
+<p>A carteira de exemplo usa empresas e valores fictícios. Os limites de estados e municípios vêm do IBGE. Na lista, quem pediu retorno aparece primeiro. Depois vêm os contatos com interação nos últimos 30 dias. Em caso de empate, aparece primeiro o maior valor.</p>
+</details>
+<details class="foot">
+<summary>Abrir uma carteira em CSV</summary>
+<p>Use o modelo com dados fictícios. Informe o código IBGE do município, o valor em reais e o horário da parcial. O arquivo é lido no navegador e sai ao recarregar a página.</p>
+<div class="row">
+<button id="modelo">Baixar modelo CSV</button>
+<label>Selecionar CSV <input id="arquivo" type="file" accept=".csv,text/csv">
+</label>
+</div>
+<p id="aviso" role="status">
+</p>
+</details>
+</main>
+<dialog id="detail">
+<h2 id="name">
+</h2>
+<p id="desc">
+</p>
+<h3 id="amount">
+</h3>
+<p id="next">
+</p>
+<button id="close">Fechar</button>
+</dialog>
+<script src="mapa.js">
+</script>
+<script src="carteira.js">
+</script>
+<script src="painel.js">
+</script>
+</body>
+</html>
